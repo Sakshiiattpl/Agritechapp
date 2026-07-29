@@ -1,0 +1,3 @@
+import FertilizerRecommendationScreen from "@/features/farmer/fertilizerRecommendation/screens/FertilizerRecommendationScreen";
+
+export default FertilizerRecommendationScreen;
