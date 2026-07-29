@@ -5,23 +5,19 @@
 } from "@reduxjs/toolkit";
 
 import PestDiseaseService from "../services/pestDisease.service";
-import type { PestDiseaseItem } from "../types";
+import type { Disease } from "../types";
 
-export const fetchPestDiseaseList = createAsyncThunk<
-  PestDiseaseItem[],
-  string
->(
+export const fetchPestDiseaseList = createAsyncThunk<Disease[], string>(
   "pestDisease/fetchList",
   async (cropName) => {
-    const response =
-      await PestDiseaseService.getPestDiseaseList(cropName);
+    const response = await PestDiseaseService.getPestDiseaseList(cropName);
 
     return response.data;
   }
 );
 
 interface PestDiseaseState {
-  list: PestDiseaseItem[];
+  list: Disease[];
   searchQuery: string;
   selectedCrop: string;
   loading: boolean;
@@ -60,15 +56,11 @@ const pestDiseaseSlice = createSlice({
       .addCase(fetchPestDiseaseList.rejected, (state, action) => {
         state.loading = false;
         state.error =
-          action.error.message ??
-          "Unable to load pest & disease data.";
+          action.error.message ?? "Unable to load pest & disease data.";
       });
   },
 });
 
-export const {
-  setSearchQuery,
-  setSelectedCrop,
-} = pestDiseaseSlice.actions;
+export const { setSearchQuery, setSelectedCrop } = pestDiseaseSlice.actions;
 
 export default pestDiseaseSlice.reducer;

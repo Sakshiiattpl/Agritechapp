@@ -1,16 +1,10 @@
-import storage, {
-  StorageKeys,
-} from "@/storage/storage";
+import { getBoolean, setBoolean } from "@/storage/storage";
+import { StorageKeys } from "@/storage/keys";
 
-export function completeOnboarding() {
-  storage.set(
-    StorageKeys.ONBOARDING,
-    true
-  );
+export async function completeOnboarding() {
+  await setBoolean(StorageKeys.ONBOARDING, true);
 }
 
-export function isOnboardingCompleted() {
-  return storage.getBoolean(
-    StorageKeys.ONBOARDING
-  );
+export async function isOnboardingCompleted() {
+  return getBoolean(StorageKeys.ONBOARDING);
 }

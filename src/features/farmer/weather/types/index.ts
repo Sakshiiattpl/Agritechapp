@@ -81,3 +81,6 @@ export interface WeatherDashboard {
   alerts: WeatherAlert[];
   actions: WeatherAction[];
 }
+
+export type DailyForecast = WeatherForecast;
+export type FarmingAdvice = WeatherAdvisory;

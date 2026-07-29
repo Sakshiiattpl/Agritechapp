@@ -1,20 +1,30 @@
-import storage, {
-  StorageKeys,
+import {
+  getString,
+  setString,
 } from "@/storage/storage";
+import { StorageKeys } from "@/storage/keys";
 
-export function saveLanguage(
-  language: string
-) {
-  storage.set(
+
+export async function saveLanguage(
+  language:string
+){
+
+  await setString(
     StorageKeys.LANGUAGE,
     language
   );
+
 }
 
-export function getLanguage() {
-  return (
-    storage.getString(
+
+
+export async function getLanguage(){
+
+  const language =
+    await getString(
       StorageKeys.LANGUAGE
-    ) ?? "hi"
-  );
+    );
+
+  return language || "hi";
+
 }

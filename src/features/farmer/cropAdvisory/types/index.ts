@@ -21,3 +21,16 @@ export interface AIRecommendation {
   description: string;
   icon: keyof typeof Ionicons.glyphMap;
 }
+
+export type AdvisoryTab = "Overview" | "Guide" | "Problems";
+
+export interface CropOption {
+  id: string;
+  name: string;
+}
+
+export interface CropProblem {
+  id: string;
+  name: string;
+  riskLevel: "Low" | "Medium" | "High";
+}

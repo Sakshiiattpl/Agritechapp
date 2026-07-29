@@ -1,4 +1,4 @@
-﻿import { PEST_DISEASE_LIST } from "../data/pestDisease.data";
+﻿import { DISEASES } from "../data/pestDisease.data";
 
 const delay = (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, ms));
@@ -9,9 +9,8 @@ const PestDiseaseApi = {
 
     return {
       success: true,
-      data: PEST_DISEASE_LIST.filter(
-        (item) =>
-          item.cropName.toLowerCase() === cropName.toLowerCase()
+      data: DISEASES.filter(
+        (item) => item.crop.toLowerCase() === cropName.toLowerCase()
       ),
     };
   },

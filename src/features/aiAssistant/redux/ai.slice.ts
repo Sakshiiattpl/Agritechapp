@@ -7,130 +7,86 @@ import {
 import AIService from "../services/ai.service";
 
 import type {
-  ChatMessage,
+  AIMessage,
   AISuggestion,
 } from "../types";
 
-export const fetchConversation =
-  createAsyncThunk(
-    "ai/fetchConversation",
+export const fetchConversation = createAsyncThunk(
+  "ai/fetchConversation",
+  async () => {
+    const [messages, suggestions] = await Promise.all([
+      AIService.getHistory(),
+      AIService.getSuggestions(),
+    ]);
 
-    async () => {
-      const response =
-        await AIService.getConversation();
+    return { messages, suggestions };
+  }
+);
 
-      return response.data;
-    }
-  );
+export const sendAIMessage = createAsyncThunk(
+  "ai/sendMessage",
+  async (message: string) => {
+    const response = await AIService.chat(message);
 
-export const sendAIMessage =
-  createAsyncThunk(
-    "ai/sendMessage",
+    const aiMessage: AIMessage = {
+      id: Date.now().toString(),
+      message: response.answer,
+      sender: "ai",
+      time: new Date().toISOString(),
+    };
 
-    async (
-      message: string
-    ) => {
-      const response =
-        await AIService.sendMessage(
-          message
-        );
-
-      return response.data;
-    }
-  );
+    return aiMessage;
+  }
+);
 
 interface AIState {
-  messages: ChatMessage[];
-
-  suggestions:
-    AISuggestion[];
-
+  messages: AIMessage[];
+  suggestions: AISuggestion[];
   loading: boolean;
-
   typing: boolean;
 }
 
 const initialState: AIState = {
   messages: [],
-
   suggestions: [],
-
   loading: false,
-
   typing: false,
 };
 
 const aiSlice = createSlice({
   name: "ai",
-
   initialState,
-
   reducers: {
-    addUserMessage(
-      state,
-
-      action: PayloadAction<ChatMessage>
-    ) {
-      state.messages.push(
-        action.payload
-      );
+    addUserMessage(state, action: PayloadAction<AIMessage>) {
+      state.messages.push(action.payload);
     },
   },
-
-  extraReducers: (
+  extraReducers: (builder) => {
     builder
-  ) => {
-    builder
-
-      .addCase(
-        fetchConversation.pending,
-        (state) => {
-          state.loading = true;
-        }
-      )
-
-      .addCase(
-        fetchConversation.fulfilled,
-        (state, action) => {
-          state.loading = false;
-
-          state.messages =
-            action.payload.messages;
-
-          state.suggestions =
-            action.payload.suggestions;
-        }
-      )
-
-      .addCase(
-        sendAIMessage.pending,
-        (state) => {
-          state.typing = true;
-        }
-      )
-
-      .addCase(
-        sendAIMessage.fulfilled,
-        (state, action) => {
-          state.typing = false;
-
-          state.messages.push(
-            action.payload
-          );
-        }
-      )
-
-      .addCase(
-        sendAIMessage.rejected,
-        (state) => {
-          state.typing = false;
-        }
-      );
+      .addCase(fetchConversation.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(fetchConversation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.messages = action.payload.messages as AIMessage[];
+        state.suggestions = action.payload.suggestions as AISuggestion[];
+      })
+      .addCase(fetchConversation.rejected, (state) => {
+        state.loading = false;
+      })
+      .addCase(sendAIMessage.pending, (state) => {
+        state.typing = true;
+      })
+      .addCase(sendAIMessage.fulfilled, (state, action) => {
+        state.typing = false;
+        state.messages.push(action.payload);
+      })
+      .addCase(sendAIMessage.rejected, (state) => {
+        state.typing = false;
+      });
   },
 });
 
-export const {
-  addUserMessage,
-} = aiSlice.actions;
+export const { addUserMessage } = aiSlice.actions;
 
 export default aiSlice.reducer;

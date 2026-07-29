@@ -4,19 +4,19 @@
   PayloadAction,
 } from "@reduxjs/toolkit";
 
-import CropAdvisoryService from "../services/cropAdvisory.service";
+import { CropAdvisoryService } from "../services/cropAdvisory.service";
 import type { CropAdvisory, AdvisoryTab } from "../types";
 
-export const fetchCropAdvisory = createAsyncThunk<
-  CropAdvisory,
-  string
->(
+export const fetchCropAdvisory = createAsyncThunk<CropAdvisory, string>(
   "cropAdvisory/fetch",
   async (cropName) => {
-    const response =
-      await CropAdvisoryService.getAdvisory(cropName);
+    const response = await CropAdvisoryService.getAdvisory(cropName);
 
-    return response.data;
+    if (!response) {
+      throw new Error(`No advisory found for crop: ${cropName}`);
+    }
+
+    return response;
   }
 );
 
@@ -59,15 +59,11 @@ const cropAdvisorySlice = createSlice({
       })
       .addCase(fetchCropAdvisory.rejected, (state, action) => {
         state.loading = false;
-        state.error =
-          action.error.message ?? "Unable to load advisory.";
+        state.error = action.error.message ?? "Unable to load advisory.";
       });
   },
 });
 
-export const {
-  setSelectedCrop,
-  setActiveTab,
-} = cropAdvisorySlice.actions;
+export const { setSelectedCrop, setActiveTab } = cropAdvisorySlice.actions;
 
 export default cropAdvisorySlice.reducer;

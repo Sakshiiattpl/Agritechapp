@@ -139,10 +139,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
   },
   splashOverlay: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: '#208AEF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 1000,
-  },
+  ...StyleSheet.absoluteFillObject,
+  backgroundColor: '#208AEF',
+  alignItems: 'center',
+  justifyContent: 'center',
+  zIndex: 1000,
+},
 });

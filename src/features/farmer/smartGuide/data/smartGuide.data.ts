@@ -181,3 +181,78 @@ export const AI_QUICK_ACTIONS: AIQuickAction[] = [
   },
 
 ];
+
+// ... existing code (SMART_GUIDE_MENU, IRRIGATION_PLANS, etc.) ...
+
+export const CROP_ADVISORIES: CropAdvisory[] = [
+  {
+    id: "1",
+    crop: "Wheat",
+    title: "Ideal Sowing Time",
+    description:
+      "Start sowing between October and November for maximum yield.",
+    image: "",
+    season: "Rabi",
+  },
+  {
+    id: "2",
+    crop: "Rice",
+    title: "Water Management",
+    description: "Maintain 5–7 cm standing water during vegetative stage.",
+    image: "",
+    season: "Kharif",
+  },
+];
+
+export const PEST_DISEASES: PestDisease[] = [
+  {
+    id: "1",
+    name: "Leaf Blight",
+    crop: "Wheat",
+    severity: "Medium",
+    symptoms: ["Yellow leaves", "Brown spots", "Dry leaf edges"],
+    solution: "Spray recommended fungicide and remove infected leaves.",
+    image: "",
+  },
+  {
+    id: "2",
+    name: "Blast Disease",
+    crop: "Rice",
+    severity: "High",
+    symptoms: ["Diamond-shaped spots", "Dry leaves", "Neck rot"],
+    solution: "Apply Tricyclazole and reduce excess nitrogen.",
+    image: "",
+  },
+];
+
+export const CALENDAR_TASKS: CalendarTask[] = [
+  {
+    id: "1",
+    title: "Sowing",
+    description: "Sow wheat seeds in prepared field",
+    date: "2026-10-15",
+    completed: false,
+  },
+  {
+    id: "2",
+    title: "First Irrigation",
+    description: "Irrigate the field 21 days after sowing",
+    date: "2026-11-05",
+    completed: false,
+  },
+];
+
+export const FARMING_TASKS: FarmingTask[] = [
+  {
+    id: "1",
+    title: "Check Soil Moisture",
+    description: "Inspect field soil moisture before irrigation",
+    status: "Pending",
+  },
+  {
+    id: "2",
+    title: "Apply Fertilizer",
+    description: "Apply urea as per schedule",
+    status: "Completed",
+  },
+];

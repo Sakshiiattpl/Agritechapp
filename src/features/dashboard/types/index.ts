@@ -1,2 +1,7 @@
 export * from "./dashboard.types";
-export * from "./newSections.types";
+
+export type {
+  SchemePreview,
+  ActivityItem,
+  FarmSummary,
+} from "./newSections.types";

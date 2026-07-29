@@ -1,15 +1,27 @@
-﻿import CropAdvisoryApi from "../api/cropAdvisory.api";
-import { CROP_ADVISORY } from "../data/cropAdvisory.data";
+﻿// src/features/farmer/cropAdvisory/services/cropAdvisory.service.ts
 
-const CropAdvisoryService = {
-  getAdvisory: async (cropName: string) => {
-    try {
-      const response = await CropAdvisoryApi.getAdvisory(cropName);
-      return response;
-    } catch (error) {
-      return { data: CROP_ADVISORY };
-    }
+import {
+  CROP_ADVISORIES,
+  CROP_CATEGORIES,
+  AI_RECOMMENDATION,
+} from "../data/cropAdvisory.data";
+import type { CropAdvisory, CropCategory, AIRecommendation } from "../types";
+
+export const CropAdvisoryService = {
+  getCategories: async (): Promise<CropCategory[]> => {
+    return CROP_CATEGORIES;
+  },
+
+  getCropAdvisories: async (): Promise<CropAdvisory[]> => {
+    return CROP_ADVISORIES;
+  },
+
+  getRecommendation: async (): Promise<AIRecommendation> => {
+    return AI_RECOMMENDATION;
+  },
+
+  getAdvisory: async (cropName: string): Promise<CropAdvisory | null> => {
+    const advisory = CROP_ADVISORIES.find((item) => item.crop === cropName);
+    return advisory ?? null;
   },
 };
-
-export default CropAdvisoryService;

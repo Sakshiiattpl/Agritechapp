@@ -64,3 +64,12 @@ export interface SoilDashboard {
   history: SoilHistory[];
   actions: SoilAction[];
 }
+
+export interface FertilizerRecommendation {
+  id: string;
+  crop: string;
+  fertilizerName: string;
+  quantity: string;
+  applicationTime: string;
+  status: string;
+}

@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.xl,
   },
   overlay: {
-    ...StyleSheet.absoluteFill,
+    ...StyleSheet.absoluteFillObject,
     backgroundColor: "rgba(0,0,0,0.25)",
   },
   textWrap: {

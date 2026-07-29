@@ -1,5 +1,5 @@
 ﻿import PestDiseaseApi from "../api/pestDisease.api";
-import { PEST_DISEASE_LIST } from "../data/pestDisease.data";
+import { DISEASES } from "../data/pestDisease.data";
 
 const PestDiseaseService = {
   getPestDiseaseList: async (cropName: string) => {
@@ -7,7 +7,7 @@ const PestDiseaseService = {
       const response = await PestDiseaseApi.getPestDiseaseList(cropName);
       return response;
     } catch (error) {
-      return { data: PEST_DISEASE_LIST };
+      return { data: DISEASES };
     }
   },
 

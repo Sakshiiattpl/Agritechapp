@@ -25,21 +25,19 @@ interface Props {
 
   onPress: () => void;
 }
-
-const severityColor = (
+const severityVariant = (
   severity: Disease["severity"]
-) => {
+): "error" | "warning" | "success" => {
   switch (severity) {
     case "High":
-      return "#E53935";
-
+      return "error";
     case "Medium":
-      return "#FB8C00";
-
+      return "warning";
     default:
-      return "#43A047";
+      return "success";
   }
 };
+
 
 export default function DiseaseCard({
   item,
@@ -67,13 +65,7 @@ export default function DiseaseCard({
             </AppText>
           </View>
 
-          <AppBadge
-            label={item.severity}
-            backgroundColor={severityColor(
-              item.severity
-            )}
-            textColor="#FFFFFF"
-          />
+          <AppBadge label={item.severity} variant={severityVariant(item.severity)} />
         </View>
 
         <View style={styles.divider} />

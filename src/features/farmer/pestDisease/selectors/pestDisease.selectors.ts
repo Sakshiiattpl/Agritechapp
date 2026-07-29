@@ -1,4 +1,5 @@
 ﻿import type { RootState } from "@/redux/store";
+import type { Disease } from "../types";
 
 export const selectPestDiseaseList = (state: RootState) =>
   state.pestDisease.list;
@@ -13,10 +14,10 @@ export const selectPestDiseaseLoading = (state: RootState) =>
   state.pestDisease.loading;
 
 export const selectFilteredPestDiseaseList = (state: RootState) => {
-  const list = state.pestDisease.list;
+  const list: Disease[] = state.pestDisease.list;
   const query = state.pestDisease.searchQuery.toLowerCase().trim();
 
   if (!query) return list;
 
-  return list.filter((item) => item.name.toLowerCase().includes(query));
+  return list.filter((item: Disease) => item.name.toLowerCase().includes(query));
 };

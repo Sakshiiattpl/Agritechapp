@@ -54,7 +54,10 @@ export interface FarmerDashboardResponse {
   weather: WeatherData;
   quickActions: QuickAction[];
   marketPrices: MarketPrice[];
+  farmHealthScore: FarmHealthScore;
+  todaysTip: TodaysTip;
 }
+
 export interface FarmHealthScore {
   score: number;        // 0-100
   status: "Poor" | "Average" | "Good" | "Excellent";
