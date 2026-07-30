@@ -1,35 +1,40 @@
-import React from "react";
-import { StyleSheet, View } from "react-native";
-import { AppText } from "@/components/ui";
+import React from 'react';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { AppText } from '@/components/ui';
 
 export default function LoginHeader() {
-  return (
-    <View style={styles.container}>
-      <AppText style={styles.title}>
-        Welcome Back 👋
-      </AppText>
+  const { width } = useWindowDimensions();
 
-      <AppText style={styles.subtitle}>
-        Login to continue using ATTPL Agritech.
-      </AppText>
-    </View>
+  const titleSize = width < 360 ? 26 : width < 400 ? 30 : 34;
+  const subtitleSize = width < 360 ? 14 : 16;
+
+  return (
+      <View style={styles.container}>
+        <AppText style={[styles.title, { fontSize: titleSize }]}>
+          Welcome Back 👋
+        </AppText>
+
+        <AppText style={[styles.subtitle, { fontSize: subtitleSize }]}>
+          Login to continue using ATTPL Agritech.
+        </AppText>
+      </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 32,
+    marginBottom: 28,
   },
 
   title: {
-    fontSize: 30,
-    fontWeight: "700",
-    color: "#111827",
+    fontWeight: '700',
+    color: '#111827',
+    lineHeight: 40,
   },
 
   subtitle: {
-    marginTop: 10,
-    fontSize: 16,
-    color: "#6B7280",
+    marginTop: 8,
+    color: '#6B7280',
+    lineHeight: 22,
   },
 });
