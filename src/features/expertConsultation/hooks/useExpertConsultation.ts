@@ -1,54 +1,54 @@
 import { useMemo, useState } from "react";
 
 import {
-  APPOINTMENTS,
-  EXPERT_CATEGORIES,
-  EXPERT_DASHBOARD,
-  EXPERT_STATISTICS,
-  EXPERTS,
+    APPOINTMENTS,
+    EXPERT_CATEGORIES,
+    EXPERT_DASHBOARD,
+    EXPERT_STATISTICS,
+    EXPERTS,
 } from "../data/expert.data";
 
 export default function useExpertConsultation() {
-  const [refreshing, setRefreshing] = useState(false);
+    const [refreshing, setRefreshing] = useState(false);
 
-  const [selectedCategory, setSelectedCategory] =
-    useState("All");
+    const [selectedCategory, setSelectedCategory] =
+        useState("All");
 
-  const refresh = async () => {
-    setRefreshing(true);
+    const refresh = async () => {
+        setRefreshing(true);
 
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 600);
-  };
+        setTimeout(() => {
+            setRefreshing(false);
+        }, 600);
+    };
 
-  const experts = useMemo(() => {
-    if (selectedCategory === "All") {
-      return EXPERTS;
-    }
+    const experts = useMemo(() => {
+        if (selectedCategory === "All") {
+            return EXPERTS;
+        }
 
-    return EXPERTS.filter(
-      (item) =>
-        item.specialization === selectedCategory
-    );
-  }, [selectedCategory]);
+        return EXPERTS.filter(
+            (item) =>
+                item.specialization === selectedCategory
+        );
+    }, [selectedCategory]);
 
-  return {
-    refreshing,
-    refresh,
+    return {
+        refreshing,
+        refresh,
 
-    dashboard: EXPERT_DASHBOARD,
+        dashboard: EXPERT_DASHBOARD,
 
-    statistics: EXPERT_STATISTICS,
+        statistics: EXPERT_STATISTICS,
 
-    categories: EXPERT_CATEGORIES,
+        categories: EXPERT_CATEGORIES,
 
-    experts,
+        experts,
 
-    appointments: APPOINTMENTS,
+        appointments: APPOINTMENTS,
 
-    selectedCategory,
+        selectedCategory,
 
-    setSelectedCategory,
-  };
+        setSelectedCategory,
+    };
 }

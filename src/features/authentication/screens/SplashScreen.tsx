@@ -36,7 +36,7 @@ export default function SplashScreen() {
       <SafeAreaView style={styles.safeArea}>
         {/* Top block: logo + wordmark, pinned near the top like the reference */}
         <View style={styles.topBlock}>
-          <Image
+          {/* <Image
             source={require("../../../assets/images/auth/logo.png")}
             style={{
               width: 64 * scale,
@@ -44,7 +44,7 @@ export default function SplashScreen() {
               marginBottom: 14 * scale,
             }}
             resizeMode="contain"
-          />
+          /> */}
 
           {/* <View style={styles.wordmarkRow}>
             <AppText style={[styles.title, { fontSize: 30 * scale }]}>

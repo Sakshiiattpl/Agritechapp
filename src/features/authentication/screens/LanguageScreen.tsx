@@ -6,11 +6,15 @@ import { AppButton, AppText } from "@/components/ui";
 import { LanguageCard } from "../components";
 
 import { useLanguage } from "../hooks";
+import Screen from "@/components/ui/layout/Screen";
 
 export default function LanguageScreen() {
   const { languages, selected, setSelected, onContinue } = useLanguage();
 
   return (
+
+       <Screen>
+
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
         {/* Header stays fixed — only the list below scrolls */}
@@ -48,6 +52,8 @@ export default function LanguageScreen() {
         </View>
       </View>
     </SafeAreaView>
+       </Screen>
+
   );
 }
 

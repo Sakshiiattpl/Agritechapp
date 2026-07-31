@@ -9,7 +9,7 @@ import {
 
 import {
   WEATHER_DATA,
-} from "../data/weather.data";
+} from "../data/weather.data";                                                                                                    
 
 import type {
   DashboardStatistic,

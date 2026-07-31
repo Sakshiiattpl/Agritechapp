@@ -6,7 +6,7 @@ import {
   Platform,
   NativeSyntheticEvent,
   NativeScrollEvent,
-} from "react-native";
+} from "react-native"; 
 import { useRouter } from "expo-router";
 
 import { AppText } from "@/components/ui";
@@ -20,9 +20,9 @@ const CATEGORIES = [
   { id: "3", title: "Market", icon: "storefront-outline", color: "#FF9800", route: "/marketplace" },
   { id: "4", title: "AI", icon: "sparkles-outline", color: "#8E24AA", route: "/ai" },
   { id: "5", title: "Soil", icon: "flask-outline", color: "#795548", route:  "/soilHealth/soil-health" },
-  { id: "6", title: "Expert", icon: "people-outline", color: "#009688", route: "/services/expert" },
-  { id: "7", title: "Finance", icon: "wallet-outline", color: "#F44336", route: "/services/finance" },
-  { id: "8", title: "Equipment", icon: "construct-outline", color: "#607D8B", route: "/services/equipment" },
+  { id: "6", title: "Expert", icon: "people-outline", color: "#009688", route: "/expert-consultation" },
+  { id: "7", title: "Finance", icon: "wallet-outline", color: "#F44336", route: "/finance" },
+  { id: "8", title: "Equipment", icon: "construct-outline", color: "#607D8B", route: "/equipment-rental" },
 ];
 
 const isWeb = Platform.OS === "web";

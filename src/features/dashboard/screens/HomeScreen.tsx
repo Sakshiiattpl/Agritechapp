@@ -61,6 +61,7 @@ export default function HomeScreen() {
                 </AppRefreshContainer>
             </SafeAreaView>
         );
+
     }
 
     return (
@@ -160,7 +161,7 @@ export default function HomeScreen() {
                             time: "2 min ago",
                             icon: "flask",
                             color: "#4CAF50",
-                        },
+                        },  
                         {
                             id: "2",
                             title: "Weather Alert",
