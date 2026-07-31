@@ -8,7 +8,7 @@ export default function useSplash() {
     const timer = setTimeout(() => {
       console.log("Navigating...");
       router.replace("/(auth)/language");
-    }, 10000);
+    }, 2000);
 
     return () => {
       console.log("Splash unmounted");

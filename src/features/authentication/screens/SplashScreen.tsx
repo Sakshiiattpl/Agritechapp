@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
   },
 
   footerText: {
-    color: "#166534",
+    color: "#ffffff",
     fontWeight: "700",
   },
 });

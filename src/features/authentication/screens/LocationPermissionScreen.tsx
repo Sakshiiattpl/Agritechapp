@@ -1,125 +1,169 @@
-import React from "react";
-import { SafeAreaView, StyleSheet, View, Image, Pressable } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import React from 'react';
+import {
+  StyleSheet,
+  View,
+  Pressable,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import MapView, { PROVIDER_GOOGLE } from 'react-native-maps';
+import { Ionicons } from '@expo/vector-icons';
 
-import { AppButton, AppText } from "@/components/ui";
-
-import useLocationPermission from "../hooks/useLocationPermission";
+import { AppButton, AppText } from '@/components/ui';
+import useLocationPermission from '../hooks/useLocationPermission';
 
 export default function LocationPermissionScreen() {
   const { options, selected, setSelected, loading, onConfirm } =
-    useLocationPermission();
+      useLocationPermission();
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <Image
-          source={require("../../../assets/images/auth/map.png")}
-          style={styles.image}
-          resizeMode="contain"
-        />
+      <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+        <View style={styles.container}>
+          <View style={styles.content}>
+            <View style={styles.mapContainer}>
+              <MapView
+                  provider={PROVIDER_GOOGLE}
+                  style={styles.map}
+                  initialRegion={{
+                    latitude: 22.7196,
+                    longitude: 75.8577,
+                    latitudeDelta: 0.08,
+                    longitudeDelta: 0.08,
+                  }}
+                  showsUserLocation
+                  showsMyLocationButton
+              />
+            </View>
 
-        <AppText style={styles.title}>Allow Location Access</AppText>
+            <AppText style={styles.title}>
+              Allow location access
+            </AppText>
 
-        <AppText style={styles.subtitle}>
-          We need your location to show relevant information
-        </AppText>
+            <AppText style={styles.subtitle}>
+              We need your location to show relevant information and provide
+              location-based services.
+            </AppText>
 
-        <View style={styles.options}>
-          {options.map((item) => {
-            const isSelected = selected === item.id;
+            <View style={styles.options}>
+              {options.map((item) => {
+                const isSelected = selected === item.id;
 
-            return (
-              <Pressable
-                key={item.id}
-                style={[styles.option, isSelected && styles.optionActive]}
-                onPress={() => setSelected(item.id)}
-              >
-                <AppText style={styles.optionText}>{item.title}</AppText>
+                return (
+                    <Pressable
+                        key={item.id}
+                        style={[
+                          styles.option,
+                          isSelected && styles.optionActive,
+                        ]}
+                        onPress={() => setSelected(item.id)}
+                    >
+                      <AppText style={styles.optionText}>
+                        {item.title}
+                      </AppText>
 
-                {/* Filled check circle on selection, matching every other
-                    selection card in this app instead of a plain dot. */}
-                <View style={[styles.radio, isSelected && styles.radioActive]}>
-                  {isSelected && (
-                    <Ionicons name="checkmark" size={14} color="#FFFFFF" />
-                  )}
-                </View>
-              </Pressable>
-            );
-          })}
+                      <View
+                          style={[
+                            styles.radio,
+                            isSelected && styles.radioActive,
+                          ]}
+                      >
+                        {isSelected && (
+                            <Ionicons
+                                name='checkmark'
+                                size={14}
+                                color='#FFFFFF'
+                            />
+                        )}
+                      </View>
+                    </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
+          <View style={styles.footer}>
+            <AppButton
+                title='Confirm'
+                loading={loading}
+                style={styles.button}
+                onPress={onConfirm}
+            />
+          </View>
         </View>
-
-        {/* Previously onPress={() => {}} — Continue/Confirm did nothing. */}
-        <AppButton
-          title="Confirm"
-          loading={loading}
-          style={styles.button}
-          onPress={onConfirm}
-        />
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
   },
 
   content: {
     flex: 1,
-    padding: 24,
+    paddingHorizontal: 24,
+    paddingTop: 20,
   },
 
-  image: {
-    width: "100%",
-    height: 250,
-    marginTop: 10,
-    marginBottom: 20,
+  mapContainer: {
+    width: '100%',
+    height: 240,
+    borderRadius: 24,
+    overflow: 'hidden',
+    marginBottom: 28,
+  },
+
+  map: {
+    width: '100%',
+    height: '100%',
   },
 
   title: {
     fontSize: 30,
-    fontWeight: "700",
-    color: "#111827",
-    textAlign: "center",
+    lineHeight: 38,
+    fontWeight: '700',
+    color: '#111827',
+    textAlign: 'center',
+    includeFontPadding: false,
   },
 
   subtitle: {
-    marginTop: 14,
-    fontSize: 16,
-    color: "#6B7280",
-    textAlign: "center",
-    lineHeight: 24,
-    marginBottom: 30,
+    marginTop: 12,
+    fontSize: 15,
+    lineHeight: 22,
+    color: '#6B7280',
+    textAlign: 'center',
+    marginBottom: 28,
+    paddingHorizontal: 8,
   },
 
   options: {
-    marginTop: 10,
+    marginTop: 8,
   },
 
   option: {
-    height: 64,
+    minHeight: 64,
     borderWidth: 1,
-    borderColor: "#E5E7EB",
+    borderColor: '#E5E7EB',
     borderRadius: 18,
     marginBottom: 16,
-    paddingHorizontal: 20,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    paddingHorizontal: 18,
+    paddingVertical: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
 
   optionActive: {
-    borderColor: "#16A34A",
-    backgroundColor: "#F0FDF4",
+    borderColor: '#16A34A',
+    backgroundColor: '#F0FDF4',
   },
 
   optionText: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#111827",
+    lineHeight: 22,
+    fontWeight: '600',
+    color: '#111827',
   },
 
   radio: {
@@ -127,18 +171,26 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: "#D1D5DB",
-    justifyContent: "center",
-    alignItems: "center",
+    borderColor: '#D1D5DB',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 
   radioActive: {
-    borderColor: "#16A34A",
-    backgroundColor: "#16A34A",
+    borderColor: '#16A34A',
+    backgroundColor: '#16A34A',
+  },
+
+  footer: {
+    paddingHorizontal: 24,
+    paddingTop: 12,
+    paddingBottom: 24,
+    backgroundColor: '#FFFFFF',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#F3F4F6',
   },
 
   button: {
-    marginTop: "auto",
     height: 56,
     borderRadius: 16,
   },

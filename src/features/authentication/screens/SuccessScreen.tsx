@@ -1,115 +1,139 @@
-import React from "react";
+import React from 'react';
+import {
+  Image,
+  StyleSheet,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 
-import { SafeAreaView, StyleSheet, View, Image } from "react-native";
-
-import { router } from "expo-router";
-
-import { AppButton, AppText } from "@/components/ui";
+import { AppButton, AppText } from '@/components/ui';
 
 export default function SuccessScreen() {
   function onContinue() {
-    router.replace("/(auth)/complete-profile");
+    router.replace('/(auth)/complete-profile');
   }
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <View style={styles.imageWrap}>
-          {/* Filename typo fix: "sucess.png" -> "success.png". If your
-              actual asset is really named "sucess.png", revert this line
-              instead of renaming the file. */}
-          <Image
-            source={require("../../../assets/images/auth/sucess.png")}
-            resizeMode="contain"
-            style={styles.image}
-          />
+      <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+        <View style={styles.container}>
+          <View style={styles.content}>
+            <View style={styles.imageWrap}>
+              <Image
+                  source={require('../../../assets/images/auth/sucess.png')}
+                  resizeMode='contain'
+                  style={styles.image}
+              />
 
-          {/* Reference overlays the checkmark on top of the illustration,
-              not stacked below it as a separate block. */}
-          <View style={styles.checkCircle}>
-            <AppText style={styles.check}>✓</AppText>
+              <View style={styles.checkCircle}>
+                <AppText style={styles.check}>✓</AppText>
+              </View>
+            </View>
+
+            <AppText style={styles.title}>Welcome to</AppText>
+
+            <AppText style={styles.brand}>D ATTPL Agritech!</AppText>
+
+            <AppText style={styles.subtitle}>
+              Your account has been created successfully. You can now explore
+              the app and start using all available features.
+            </AppText>
+          </View>
+
+          <View style={styles.footer}>
+            <AppButton
+                title='Explore App'
+                style={styles.button}
+                onPress={onContinue}
+            />
           </View>
         </View>
-
-        <AppText style={styles.title}>Welcome to</AppText>
-
-        <AppText style={styles.brand}>D ATTPL Agritech!</AppText>
-
-        <AppText style={styles.subtitle}>
-          Your account has been created successfully.
-        </AppText>
-
-        <AppButton title="Explore App" style={styles.button} onPress={onContinue} />
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
   },
 
   content: {
     flex: 1,
-    padding: 24,
-    justifyContent: "center",
+    paddingHorizontal: 24,
+    paddingTop: 36,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 
   imageWrap: {
-    alignItems: "center",
-    justifyContent: "center",
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 36,
   },
 
   image: {
-    width: "100%",
-    height: 220,
+    width: '85%',
+    height: 240,
+    maxWidth: 320,
   },
 
   checkCircle: {
-    position: "absolute",
-    width: 90,
-    height: 90,
-    borderRadius: 45,
-    backgroundColor: "#16A34A",
-    justifyContent: "center",
-    alignItems: "center",
+    position: 'absolute',
+    width: 84,
+    height: 84,
+    borderRadius: 42,
+    backgroundColor: '#16A34A',
+    justifyContent: 'center',
+    alignItems: 'center',
     borderWidth: 4,
-    borderColor: "#FFFFFF",
+    borderColor: '#FFFFFF',
   },
 
   check: {
-    fontSize: 42,
-    color: "#FFFFFF",
-    fontWeight: "700",
+    fontSize: 40,
+    color: '#FFFFFF',
+    fontWeight: '700',
   },
 
   title: {
-    marginTop: 32,
-    textAlign: "center",
+    textAlign: 'center',
     fontSize: 22,
-    color: "#374151",
+    lineHeight: 30,
+    color: '#374151',
+    includeFontPadding: false,
   },
 
   brand: {
-    marginTop: 4,
-    textAlign: "center",
-    fontSize: 30,
-    fontWeight: "700",
-    color: "#166534",
+    marginTop: 6,
+    textAlign: 'center',
+    fontSize: 32,
+    lineHeight: 40,
+    fontWeight: '700',
+    color: '#166534',
+    includeFontPadding: false,
   },
 
   subtitle: {
     marginTop: 18,
-    textAlign: "center",
-    color: "#6B7280",
+    textAlign: 'center',
+    color: '#6B7280',
     fontSize: 16,
     lineHeight: 24,
+    paddingHorizontal: 12,
+  },
+
+  footer: {
+    paddingHorizontal: 24,
+    paddingTop: 12,
+    paddingBottom: 24,
+    backgroundColor: '#FFFFFF',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#F3F4F6',
   },
 
   button: {
-    marginTop: 40,
     height: 56,
     borderRadius: 16,
   },

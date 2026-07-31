@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
   },
 
   text: {
-    color: "#2E7D32",
+    color: "#ffffff",
     fontWeight: "700",
     fontSize: 16,
   },
