@@ -1,107 +1,188 @@
-import React from "react";
-
+import React from 'react';
 import {
-  StyleSheet,
   View,
-} from "react-native";
-
-import {
-  Ionicons,
-} from "@expo/vector-icons";
+  StyleSheet,
+  useWindowDimensions,
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 import {
   AppCard,
   AppText,
-} from "@/components/ui";
+} from '@/components/ui';
 
-import {
-  WeatherData,
-} from "../types";
+import { WeatherData } from '../types';
 
 interface Props {
   weather: WeatherData;
 }
 
 export default function WeatherCard({
-  weather,
-}: Props) {
+                                      weather,
+                                    }: Props) {
+  const { width } = useWindowDimensions();
+
+  const isTablet = width >= 768;
+  const isSmallPhone = width <= 375;
+
+  const tempSize = isTablet ? 44 : isSmallPhone ? 32 : 38;
+  const conditionSize = isTablet ? 18 : 16;
+  const iconSize = isTablet ? 64 : isSmallPhone ? 48 : 56;
+
   return (
-    <AppCard style={styles.card}>
-      <View style={styles.row}>
-        <View>
-          <AppText style={styles.temp}>
-            {weather.temperature}°
-          </AppText>
+      <AppCard style={styles.card}>
+        <View style={styles.headerRow}>
+          <View style={styles.textContainer}>
+            <AppText
+                style={[
+                  styles.temp,
+                  {
+                    fontSize: tempSize,
+                    lineHeight: tempSize + 6,
+                  },
+                ]}
+                numberOfLines={1}
+            >
+              {weather.temperature}°
+            </AppText>
 
-          <AppText style={styles.condition}>
-            {weather.condition}
-          </AppText>
+            <AppText
+                style={[
+                  styles.condition,
+                  {
+                    fontSize: conditionSize,
+                    lineHeight: conditionSize + 4,
+                  },
+                ]}
+                numberOfLines={1}
+            >
+              {weather.condition}
+            </AppText>
 
-          <AppText>
-            {weather.location}
-          </AppText>
+            <AppText
+                style={styles.location}
+                numberOfLines={1}
+                ellipsizeMode='tail'
+            >
+              📍 {weather.location}
+            </AppText>
+          </View>
+
+          <View style={styles.iconContainer}>
+            <Ionicons
+                name='partly-sunny'
+                size={iconSize}
+                color='#FB8C00'
+            />
+          </View>
         </View>
 
-        <Ionicons
-          name="partly-sunny"
-          size={60}
-          color="#FB8C00"
-        />
-      </View>
+        <View style={styles.divider} />
 
-      <View style={styles.info}>
-        <AppText>
-          💧 {weather.humidity}%
-        </AppText>
+        <View style={styles.infoGrid}>
+          <View style={styles.infoItem}>
+            <Ionicons
+                name='water-outline'
+                size={18}
+                color='#2563EB'
+            />
+            <AppText style={styles.infoText}>
+              {weather.humidity}% humidity
+            </AppText>
+          </View>
 
-        <AppText>
-          🌬 {weather.windSpeed} km/h
-        </AppText>
+          <View style={styles.infoItem}>
+            <Ionicons
+                name='speedometer-outline'
+                size={18}
+                color='#059669'
+            />
+            <AppText style={styles.infoText}>
+              {weather.windSpeed} km/h
+            </AppText>
+          </View>
 
-        <AppText>
-          🌧 {weather.rainChance}%
-        </AppText>
-      </View>
-    </AppCard>
+          <View style={styles.infoItem}>
+            <Ionicons
+                name='rainy-outline'
+                size={18}
+                color='#7C3AED'
+            />
+            <AppText style={styles.infoText}>
+              {weather.rainChance}% rain
+            </AppText>
+          </View>
+        </View>
+      </AppCard>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 20,
-
+    borderRadius: 22,
     padding: 20,
-
     marginBottom: 24,
   },
 
-  row: {
-    flexDirection: "row",
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
 
-    justifyContent: "space-between",
-
-    alignItems: "center",
+  textContainer: {
+    flex: 1,
+    paddingRight: 12,
   },
 
   temp: {
-    fontSize: 36,
-
-    fontWeight: "800",
+    fontWeight: '800',
+    color: '#111827',
+    includeFontPadding: false,
   },
 
   condition: {
-    fontSize: 18,
-
-    marginBottom: 4,
-
-    color: "#666",
+    marginTop: 4,
+    color: '#4B5563',
+    fontWeight: '600',
   },
 
-  info: {
-    flexDirection: "row",
+  location: {
+    marginTop: 6,
+    color: '#6B7280',
+    fontSize: 14,
+  },
 
-    justifyContent: "space-between",
+  iconContainer: {
+    width: 72,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
 
-    marginTop: 20,
+  divider: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: '#E5E7EB',
+    marginVertical: 18,
+  },
+
+  infoGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 12,
+  },
+
+  infoItem: {
+    width: '48%',
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  infoText: {
+    marginLeft: 8,
+    color: '#374151',
+    fontSize: 14,
+    fontWeight: '500',
   },
 });

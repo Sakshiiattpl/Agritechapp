@@ -1,71 +1,122 @@
-import React from "react";
-
+import React from 'react';
 import {
   StyleSheet,
   View,
-} from "react-native";
+  useWindowDimensions,
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 import {
   AppButton,
   AppCard,
   AppText,
-} from "@/components/ui";
+} from '@/components/ui';
 
 interface Props {
   onPress?: () => void;
 }
 
 export default function HeroBanner({
-  onPress,
-}: Props) {
+                                     onPress,
+                                   }: Props) {
+  const { width } = useWindowDimensions();
+
+  const isTablet = width >= 768;
+  const isSmallPhone = width <= 375;
+
+  const titleSize = isTablet ? 30 : isSmallPhone ? 22 : 26;
+  const descriptionSize = isTablet ? 17 : 15;
+
   return (
-    <AppCard style={styles.card}>
-      <AppText style={styles.title}>
-        Smart Farming
-      </AppText>
+      <AppCard
+          style={styles.card}
+          accessible
+          // accessibilityRole='summary'
+      >
+        <View style={styles.header}>
+          <View style={styles.iconContainer}>
+            <Ionicons
+                name='leaf'
+                size={22}
+                color='#FFFFFF'
+            />
+          </View>
 
-      <AppText style={styles.description}>
-        AI powered crop recommendations,
-        weather intelligence and expert
-        farming support.
-      </AppText>
+          <AppText
+              style={[
+                styles.title,
+                {
+                  fontSize: titleSize,
+                  lineHeight: titleSize + 6,
+                },
+              ]}
+              numberOfLines={2}
+          >
+            Smart farming
+          </AppText>
+        </View>
 
-      <AppButton
-        title="Explore"
-        onPress={onPress}
-      />
-    </AppCard>
+        <AppText
+            style={[
+              styles.description,
+              {
+                fontSize: descriptionSize,
+                lineHeight: descriptionSize + 8,
+              },
+            ]}
+        >
+          AI-powered crop recommendations, weather intelligence, and expert
+          farming support to help improve productivity and reduce risk.
+        </AppText>
+
+        <View style={styles.buttonContainer}>
+          <AppButton
+              title='Explore'
+              onPress={onPress}
+          />
+        </View>
+      </AppCard>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    padding: 24,
-
-    borderRadius: 20,
-
+    padding: 22,
+    borderRadius: 24,
     marginBottom: 24,
+    backgroundColor: '#2E7D32',
+    overflow: 'hidden',
+  },
 
-    backgroundColor: "#2E7D32",
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 14,
+  },
+
+  iconContainer: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: 'rgba(255,255,255,0.16)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
   },
 
   title: {
-    fontSize: 26,
-
-    fontWeight: "800",
-
-    color: "#FFFFFF",
-
-    marginBottom: 12,
+    flex: 1,
+    color: '#FFFFFF',
+    fontWeight: '800',
   },
 
   description: {
-    fontSize: 16,
-
-    lineHeight: 24,
-
-    color: "#E8F5E9",
-
+    color: '#E8F5E9',
     marginBottom: 20,
+  },
+
+  buttonContainer: {
+    alignSelf: 'flex-start',
+    width: '100%',
   },
 });

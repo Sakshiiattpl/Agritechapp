@@ -155,10 +155,7 @@ export default function HeroHeader({
             />
           </View>
 
-          {/* Forecast */}
-          <View style={styles.forecastSection}>
-            <HeroForecast />
-          </View>
+
         </View>
       </ImageBackground>
   );

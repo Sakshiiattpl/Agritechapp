@@ -12,8 +12,7 @@ import {
 } from "@/components/ui";
 import {
     HeroHeader,
-    QuickAccessRow,
-    ServicesGrid,
+    // ServicesGrid,
     AIBanner,
 
     FarmHealthCard,
@@ -105,7 +104,7 @@ export default function HomeScreen() {
                 />
 
                 {/* Services */}
-                <ServicesGrid items={SERVICES} />
+
 
                 {/* Market Prices */}
                 <MarketOverviewCard
