@@ -87,6 +87,7 @@ export default function OrderDetailScreen() {
             </AppText>
           </View>
 
+
           <View style={styles.row}>
             <Ionicons
               name="checkmark-circle"

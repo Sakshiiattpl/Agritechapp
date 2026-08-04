@@ -1,23 +1,18 @@
-import React from "react";
-
+import React from 'react';
 import {
   Pressable,
   StyleSheet,
   View,
-} from "react-native";
-
-import {
-  Ionicons,
-} from "@expo/vector-icons";
+  useWindowDimensions,
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 import {
   AppCard,
   AppText,
-} from "@/components/ui";
+} from '@/components/ui';
 
-import type {
-  MarketplaceCategory,
-} from "../types";
+import type { MarketplaceCategory } from '../types';
 
 interface Props {
   item: MarketplaceCategory;
@@ -26,86 +21,114 @@ interface Props {
 }
 
 export default function MarketplaceCategoryCard({
-  item,
-  selected,
-  onPress,
-}: Props) {
-  return (
-    <Pressable onPress={onPress}>
-      <AppCard
-        style={[
-          styles.card,
-          selected &&
-            styles.selectedCard,
-        ]}
-      >
-        <View
-          style={[
-            styles.iconContainer,
-            {
-              backgroundColor: selected
-                ? "#FFFFFF30"
-                : `${item.color}20`,
-            },
-          ]}
-        >
-          <Ionicons
-            name={item.icon}
-            size={26}
-            color={
-              selected
-                ? "#FFF"
-                : item.color
-            }
-          />
-        </View>
+                                                  item,
+                                                  selected,
+                                                  onPress,
+                                                }: Props) {
+  const { width } = useWindowDimensions();
 
-        <AppText
-          style={[
-            styles.title,
-            selected &&
-              styles.selectedText,
+  const isTablet = width >= 768;
+  const isSmallPhone = width <= 375;
+
+  const cardWidth = isTablet ? 120 : isSmallPhone ? 92 : 104;
+  const iconSize = isTablet ? 28 : 24;
+  const circleSize = isTablet ? 60 : isSmallPhone ? 48 : 54;
+  const titleSize = isTablet ? 14 : 13;
+
+  return (
+      <Pressable
+          onPress={onPress}
+          accessibilityRole='button'
+          accessibilityState={{ selected }}
+          style={({ pressed }) => [
+            styles.pressable,
+            pressed && styles.pressed,
           ]}
-          numberOfLines={1}
+      >
+        <AppCard
+            style={[
+              styles.card,
+              {
+                width: cardWidth,
+              },
+              selected && styles.selectedCard,
+            ]}
         >
-          {item.title}
-        </AppText>
-      </AppCard>
-    </Pressable>
+          <View
+              style={[
+                styles.iconContainer,
+                {
+                  width: circleSize,
+                  height: circleSize,
+                  borderRadius: circleSize / 2,
+                  backgroundColor: selected
+                      ? 'rgba(255,255,255,0.18)'
+                      : `${item.color}18`,
+                },
+              ]}
+          >
+            <Ionicons
+                name={item.icon}
+                size={iconSize}
+                color={selected ? '#FFFFFF' : item.color}
+            />
+          </View>
+
+          <AppText
+              style={[
+                styles.title,
+                {
+                  fontSize: titleSize,
+                  lineHeight: titleSize + 4,
+                },
+                selected && styles.selectedText,
+              ]}
+              numberOfLines={2}
+          >
+            {item.title}
+          </AppText>
+        </AppCard>
+      </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    width: 110,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 18,
+  pressable: {
     marginRight: 12,
-    borderRadius: 18,
+  },
+
+  pressed: {
+    transform: [{ scale: 0.97 }],
+    opacity: 0.95,
+  },
+
+  card: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 18,
+    paddingHorizontal: 10,
+    borderRadius: 20,
+    minHeight: 126,
   },
 
   selectedCard: {
-    backgroundColor: "#2E7D32",
+    backgroundColor: '#16A34A',
   },
 
   iconContainer: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     marginBottom: 12,
   },
 
   title: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: "#333",
-    textAlign: "center",
+    fontWeight: '600',
+    color: '#374151',
+    textAlign: 'center',
   },
 
   selectedText: {
-    color: "#FFF",
+    color: '#FFFFFF',
+    fontWeight: '700',
   },
 });
