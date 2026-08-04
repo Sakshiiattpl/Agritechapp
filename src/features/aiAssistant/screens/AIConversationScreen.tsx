@@ -1,97 +1,124 @@
-import React from "react";
+import React, { useEffect, useRef } from 'react';
+import {
+    FlatList,
+    KeyboardAvoidingView,
+    Platform,
+    SafeAreaView,
+    StyleSheet,
+    View,
+} from 'react-native';
+import { router } from 'expo-router';
 
 import {
-  FlatList,
-  KeyboardAvoidingView,
-  Platform,
-  SafeAreaView,
-  StyleSheet,
-} from "react-native";
-
-import { router } from "expo-router";
+    AppHeader,
+    AppRefreshContainer,
+} from '@/components/ui';
 
 import {
-  AppHeader,
-  AppRefreshContainer,
-} from "@/components/ui";
+    AIChatBubble,
+    AIInputBar,
+} from '../components';
 
-import {
-  AIChatBubble,
-  AIInputBar,
-} from "../components";
+import useAIAssistant from '../hooks/useAIAssistant';
 
-import useAIAssistant from "../hooks/useAIAssistant";
-
-import type {
-  AIMessage,
-} from "../types";
+import type { AIMessage } from '../types';
 
 export default function AIConversationScreen() {
-  const {
-    refreshing,
-    refresh,
+    const {
+        refreshing,
+        refresh,
+        messages,
+        input,
+        setInput,
+        sendMessage,
+    } = useAIAssistant();
 
-    messages,
+    const flatListRef = useRef<FlatList<AIMessage>>(null);
 
-    input,
-    setInput,
+    useEffect(() => {
+        requestAnimationFrame(() => {
+            flatListRef.current?.scrollToEnd({
+                animated: true,
+            });
+        });
+    }, [messages]);
 
-    sendMessage,
-  } = useAIAssistant();
+    return (
+        <SafeAreaView style={styles.container}>
+            <KeyboardAvoidingView
+                style={styles.container}
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}
+            >
+                <AppHeader
+                    title='Kisan AI'
+                    showBackButton
+                    onBack={() => router.back()}
+                />
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <KeyboardAvoidingView
-        style={styles.container}
-        behavior={
-          Platform.OS === "ios"
-            ? "padding"
-            : undefined
-        }
-      >
-        <AppHeader
-  title="Kisan AI"
-  showBackButton
-  onBack={() => router.back()}
-/>
-        <AppRefreshContainer
-          refreshing={refreshing}
-          onRefresh={refresh}
-          contentContainerStyle={styles.content}
-        >
-          <FlatList
-            data={messages}
-            keyExtractor={(item) => item.id}
-            renderItem={({
-              item,
-            }: {
-              item: AIMessage;
-            }) => (
-              <AIChatBubble
-                item={item}
-              />
-            )}
-          />
-        </AppRefreshContainer>
+                <View style={styles.chatContainer}>
+                    <AppRefreshContainer
+                        refreshing={refreshing}
+                        onRefresh={refresh}
+                        contentContainerStyle={styles.refreshContent}
+                    >
+                        <FlatList
+                            ref={flatListRef}
+                            data={messages}
+                            keyExtractor={(item) => item.id}
+                            renderItem={({ item }) => (
+                                <AIChatBubble item={item} />
+                            )}
+                            showsVerticalScrollIndicator={false}
+                            keyboardShouldPersistTaps='handled'
+                            contentContainerStyle={styles.listContent}
+                            onContentSizeChange={() =>
+                                flatListRef.current?.scrollToEnd({
+                                    animated: true,
+                                })
+                            }
+                        />
+                    </AppRefreshContainer>
+                </View>
 
-        <AIInputBar
-          value={input}
-          onChange={setInput}
-          onSend={sendMessage}
-        />
-      </KeyboardAvoidingView>
-    </SafeAreaView>
-  );
+                <View style={styles.inputContainer}>
+                    <AIInputBar
+                        value={input}
+                        onChange={setInput}
+                        onSend={sendMessage}
+                    />
+                </View>
+            </KeyboardAvoidingView>
+        </SafeAreaView>
+    );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#F7F8FA",
-  },
+    container: {
+        flex: 1,
+        backgroundColor: '#F8FAFC',
+    },
 
-  content: {
-    padding: 16,
-    paddingBottom: 20,
-  },
+    chatContainer: {
+        flex: 1,
+    },
+
+    refreshContent: {
+        flexGrow: 1,
+    },
+
+    listContent: {
+        paddingHorizontal: 16,
+        paddingTop: 16,
+        paddingBottom: 100,
+    },
+
+    inputContainer: {
+        borderTopWidth: StyleSheet.hairlineWidth,
+        borderTopColor: '#E5E7EB',
+        backgroundColor: '#FFFFFF',
+        paddingHorizontal: 12,
+        paddingTop: 10,
+        paddingBottom: Platform.OS === 'ios' ? 12 : 10,
+    },
 });
